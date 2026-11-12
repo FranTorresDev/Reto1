@@ -77,9 +77,44 @@ print("Temperaturas inferiores a 10ºC:", temperaturasMenor10)
 
 # Ejercicio 6
 
-boolTemperaturasMinSup0 = all(temperatura>0 for temperatura in temperaturasMinimas)
-boolTemperaturasMaxSup0 = all(temperatura>0 for temperatura in temperaturasMaximas)
-boolTemperaturasMedSup0 = all(temperatura>0 for temperatura in temperaturasMedias)
-boolTemperaturasSup0 = boolTemperaturasMinSup0&boolTemperaturasMaxSup0&boolTemperaturasMedSup0
-if boolTemperaturasMaxSup0:
-    print("Todas las temperaturas son mayores que 0")
+boolTemperaturasMinInf0 = all(temperatura<0 for temperatura in temperaturasMinimas)
+boolTemperaturasMaxInf0 = all(temperatura<0 for temperatura in temperaturasMaximas)
+boolTemperaturasMedInf0 = all(temperatura<0 for temperatura in temperaturasMedias)
+
+boolTemperaturasInf0 = boolTemperaturasMinInf0 and boolTemperaturasMaxInf0 and boolTemperaturasMedInf0
+
+if boolTemperaturasInf0==False:
+    print("Hay temperaturas inferiores a 0ºC")
+else:
+    print("No hay temperaturas inferiores a 0ºC")
+
+boolTemperaturasMinMas20 = any(temperatura>20 for temperatura in temperaturasMinimas)
+boolTemperaturasMaxMas20 = any(temperatura>20 for temperatura in temperaturasMaximas)
+boolTemperaturasMedMas20 = any(temperatura>20 for temperatura in temperaturasMedias)
+
+boolTemperaturasMas20 = boolTemperaturasMinMas20 and boolTemperaturasMaxMas20 and boolTemperaturasMedMas20
+
+if boolTemperaturasMas20==False:
+    print("No hay temperaturas superiores a 20ºC")
+else:
+    print("Hay temperaturas superiores a 20ºC")
+    
+# Ejercicio 8
+
+listaOrdenadaTempMin = sorted(temperaturasMinimas)
+listaOrdenadaTempMed = sorted(temperaturasMedias)
+listaOrdenadaTempMax = sorted(temperaturasMaximas)
+
+print("Temperaturas mínimas ordenadas: ", listaOrdenadaTempMin)
+print("Temperaturas medias ordenadas: ", listaOrdenadaTempMed)
+print("Temperaturas máximas ordenadas: ", listaOrdenadaTempMax)
+
+# Ejercicio 9
+
+temperaturaMinMed = sum(temperatura for temperatura in temperaturasMinimas)/(len(temperaturasMinimas))
+temperaturaMedMed = sum(temperatura for temperatura in temperaturasMedias)/(len(temperaturasMedias))
+temperaturaMaxMed = sum(temperatura for temperatura in temperaturasMaximas)/(len(temperaturasMaximas))
+
+print("Temperatura mínima media: ", temperaturaMinMed)
+print("Temperatura media media: ", temperaturaMedMed)
+print("Temperatura máxima media: ", temperaturaMaxMed)

@@ -211,9 +211,49 @@ Temperaturas inferiores a 10ºC: [2.4, 2.5, 3.0, 3.9, 3.5, 7.4, 3.1, 3.7, 9.2, 7
 
 **6. Comprueba si todas las temperaturas son superiores a 0 °C y si alguna supera los 20 °C.**
 
+```python
+boolTemperaturasMinInf0 = all(temperatura<0 for temperatura in temperaturasMinimas)
+boolTemperaturasMaxInf0 = all(temperatura<0 for temperatura in temperaturasMaximas)
+boolTemperaturasMedInf0 = all(temperatura<0 for temperatura in temperaturasMedias)
+
+boolTemperaturasInf0 = boolTemperaturasMinInf0 and boolTemperaturasMaxInf0 and boolTemperaturasMedInf0
+
+if boolTemperaturasInf0==False:
+    print("Hay temperaturas inferiores a 0ºC")
+else:
+    print("No hay temperaturas inferiores a 0ºC")
+```
+Hay temperaturas inferiores a 0º
+
+```python
+boolTemperaturasMinMas20 = any(temperatura>20 for temperatura in temperaturasMinimas)
+boolTemperaturasMaxMas20 = any(temperatura>20 for temperatura in temperaturasMaximas)
+boolTemperaturasMedMas20 = any(temperatura>20 for temperatura in temperaturasMedias)
+
+boolTemperaturasMas20 = boolTemperaturasMinMas20 and boolTemperaturasMaxMas20 and boolTemperaturasMedMas20
+
+if boolTemperaturasMas20==False:
+    print("No hay temperaturas superiores a 20ºC")
+else:
+    print("Hay temperaturas superiores a 20ºC")
+```
+No hay temperaturas superiores a 20ºC
+
 **7. Redondea los valores a un decimal y guarda el resultado en otra lista.**
 
 **8. Ordena las temperaturas de menor a mayor sin alterar la lista original.**
+```python
+listaOrdenadaTempMin = sorted(temperaturasMinimas)
+listaOrdenadaTempMed = sorted(temperaturasMedias)
+listaOrdenadaTempMax = sorted(temperaturasMaximas)
+
+print("Temperaturas mínimas ordenadas: ", listaOrdenadaTempMin)
+print("Temperaturas medias ordenadas: ", listaOrdenadaTempMed)
+print("Temperaturas máximas ordenadas: ", listaOrdenadaTempMax)
+```
+Temperaturas mínimas ordenadas:  [-1.1, 0.0, 0.0, 0.9, 1.9, 2.2, 2.4, 2.4, 2.5, 2.5, 3.0, 3.1, 3.2, 3.5, 3.5, 3.7, 3.9, 4.1, 5.2, 5.8, 6.1, 6.8, 7.0, 7.1, 7.4, 9.1, 9.2, 9.4, 9.5, 10.2, 10.3]
+Temperaturas medias ordenadas:  [4.3, 5.1, 5.2, 5.2, 6.0, 6.0, 6.3, 6.6, 7.1, 7.1, 7.3, 7.4, 7.4, 7.5, 8.1, 8.1, 8.3, 9.1, 9.5, 10.2, 10.2, 10.3, 10.4, 10.6, 11.3, 12.0, 12.3, 12.6, 12.8, 14.4, 14.8]
+Temperaturas máximas ordenadas:  [9.1, 10.5, 10.5, 10.7, 10.8, 10.9, 11.0, 11.1, 11.1, 11.2, 11.4, 11.9, 12.0, 12.6, 12.8, 12.9, 12.9, 13.0, 13.5, 14.1, 14.6, 14.8, 15.2, 15.7, 15.8, 16.0, 16.8, 17.1, 17.5, 17.5, 18.6]
 
 **9. Calcula la diferencia entre cada temperatura y la media del periodo. Nos interesa los valores absolutos.**
 
