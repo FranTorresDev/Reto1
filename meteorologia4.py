@@ -109,12 +109,5 @@ print("Temperaturas mínimas ordenadas: ", listaOrdenadaTempMin)
 print("Temperaturas medias ordenadas: ", listaOrdenadaTempMed)
 print("Temperaturas máximas ordenadas: ", listaOrdenadaTempMax)
 
-# Ejercicio 9
+# Ejercicio 9 Usa las temperaturas medias
 
-temperaturaMinMed = sum(temperatura for temperatura in temperaturasMinimas)/(len(temperaturasMinimas))
-temperaturaMedMed = sum(temperatura for temperatura in temperaturasMedias)/(len(temperaturasMedias))
-temperaturaMaxMed = sum(temperatura for temperatura in temperaturasMaximas)/(len(temperaturasMaximas))
-
-print("Temperatura mínima media: ", temperaturaMinMed)
-print("Temperatura media media: ", temperaturaMedMed)
-print("Temperatura máxima media: ", temperaturaMaxMed)
