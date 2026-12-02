@@ -168,3 +168,4 @@ for i in range(len(temperaturasMaximasCentigrados)):
     
 print("\n Variaciones de las maximas con respecto al día anterior: ", listaVariacionesMaximas)
 
+# 6. Calcula la variación respecto al día anterior.

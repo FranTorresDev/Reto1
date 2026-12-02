@@ -86,15 +86,18 @@ Las fechas
 **3. ¿Qué unidades se utilizan para la temperatura?**
 Grados celsius.
 **4. ¿Qué tipos de dato devuelven type(datos['daily']) , type(datos['daily']['time']) y type(datos['daily']["temperature_2m_mean"])?**
+```python
 type(datos['daily'])=Diccionario.
 type(datos['daily']['time'])=Lista.
 type(datos['daily']["temperature_2m_mean"])=Lista.
+```
 **5. ¿Cuántas fechas y temperaturas has obtenido?**
 31 fechas y 31 temperaturas.
 **6. Comprueba que las listas de fechas, temperaturas medias, máximas y mínimas tienen la misma longitud. ¿Por qué deben coincidir?**
 Porque si no habría algún dato no registrado o perdido.
 **7. Muestra la primera fecha, la temperatura media del primer día y la máxima del último.**
 Primera fecha:
+
 ```python
 print("Primera fecha:", datos['daily']['time'][0])
 Primera fecha: 2025-01-01
@@ -105,18 +108,22 @@ print("Temperatura media del primer día:", datos['daily']["temperature_2m_mean"
 Temperatura media del primer día: 7.1
 ```
 Temperatura máxima del último día:
+
 ```python
 print("Temperatura máxima del último día:", datos['daily']["temperature_2m_max"][-1])
 Temperatura máxima del último día: 10.5
+
 ```
 **8. ¿Qué sucede si intentas acceder a una posición que no existe?**
 Da un error:
+
 ```python
     print("Temperatura máxima del último día:", datos['daily']["temperature_2m_max"][-50])
                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
 IndexError: list index out of range
 ```
 **9. ¿Cómo comprobarías si una clave está presente antes de utilizarla?**
+
 ```python
 if "temperatura" in datos.keys():
     print("Está en las claves")
@@ -437,8 +444,93 @@ for i in range(len(temperaturasMaximasCentigrados)):
     listaVariacionesMaximas.append(variacionMaxima)
     
 print("\n Variaciones de las maximas con respecto al día anterior: ", listaVariacionesMaximas)
+
+ Variaciones de las mínimas con respecto al día anterior:  [-1.1, 0.10000000000000009, 0.5, 0.8999999999999999, -0.3999999999999999, 3.9000000000000004, -4.300000000000001, 0.6000000000000001, 5.499999999999999, -2.1999999999999993, 2.5, -2.4000000000000004, -6.199999999999999, -2.0, 1.1, 2.5, -2.5, 2.2, -0.30000000000000027, 0.5, 6.699999999999999, 1.0999999999999996, -0.7999999999999989, -3.6000000000000005, 0.2999999999999998, -2.0, 6.200000000000001, -3.500000000000001, -3.5999999999999996, 2.0, -1.7000000000000002]
+
+ Variaciones de las medias con respecto al día anterior:  [0.5, 0.20000000000000018, 0.10000000000000053, 0.6999999999999993, 1.4000000000000004, 0.6999999999999993, -3.0999999999999996, 1.200000000000001, 4.0, -2.0, 1.6999999999999993, -1.4000000000000004, -4.6, -1.7000000000000002, 0.9000000000000004, 0.0, -0.10000000000000053, 0.9000000000000004, 0.2999999999999998, 1.2000000000000002, 5.300000000000001, 1.5999999999999996, -1.8000000000000007, -2.1999999999999993, -0.20000000000000107, 1.1000000000000014, 3.5, -5.700000000000001, -1.0, -0.6999999999999993, -0.8000000000000007]
+
+ Variaciones de las maximas con respecto al día anterior:  [2.3000000000000007, 0.09999999999999964, 0.0, -0.3000000000000007, 3.200000000000001, -3.8000000000000007, -1.1999999999999993, 4.399999999999999, 0.5, -1.0999999999999996, 0.20000000000000107, -0.7000000000000011, -3.0999999999999996, -0.3000000000000007, 0.20000000000000107, -1.8000000000000007, 2.0999999999999996, -0.09999999999999964, 0.3000000000000007, 1.5999999999999996, 4.5, 1.1000000000000014, -1.5, -1.1000000000000014, -2.5, 4.0, -0.6999999999999993, -5.700000000000001, 0.8000000000000007, -1.4000000000000004, 0.0]
 ```
 
 
 7. Define umbrales para clasificar los días como fríos, templados o cálidos y explica tu decisión.
 
+Dependiendo de la estación podemos tomar varios umbrales:
+- En invierno tendríamos:
+  - Frío: Menos de 10ºC.
+  - Templado: Entre 10ºC y 17ºC.
+  - Cálido: Más de 17ºC.
+- En primavera tendríamos:
+  - Frío: Menos de 14ºC.
+  - Templado: Entre 14ºC y 21ºC.
+  - Cálido: Más de 21ºC.
+- En verano tendríamos:
+  - Frío: Menos de 22ºC.
+  - Templado: Entre 22ºC y 29ºC.
+  - Cálido: Más de 30ºC.
+- En otoño tendríamos:
+  - Frío: Menos de 13ºC.
+  - Templado: Entre 13ºC y 20ºC.
+  - Cálido: Más de 20ºC.
+
+Mi decisión ha sido tomada viendo el histórico de temperaturas de la ciudad y analizando las mismas.
+
+## 6. Relaciona cada valor con su fecha.
+
+Las temperaturas están asociadas a fechas. Organiza los datos en una colección de registros que conserve, como mínimo, la fecha y las temperaturas media, máxima y mínima. Crea el siguiente diccionario, donde una entrada del mismo sería:
+
+```python
+fecha: {
+'media': media,
+'maxima': maxima,
+'minima': minima
+}
+```
+
+Comprueba que puedes mostrar un registro completo, localizar el día con la media más alta y calcular la amplitud térmica diaria (máxima menos mínima).
+
+```python
+fechas = datos['daily']['time']
+temperaturas = {}
+
+for fecha, temperaturaMinima, temperaturaMedia, temperaturaMaxima in zip(fechas, temperaturasMinimasCentigrados, temperaturasMediasCentigrados, temperaturasMaximasCentigrados):
+    temperaturas[fecha]={
+        "TemperaturaMinima": temperaturaMinima,
+        "TemperaturaMedia": temperaturaMedia,
+        "TemperaturaMaxima": temperaturaMaxima
+    }
+
+# Comprueba que puedes mostrar un registro completo, localizar el día con la media más alta y calcular la amplitud térmica diaria (máxima menos mínima).
+
+# Mostrando registro completo
+
+print(temperaturas)
+
+# Mostrando el día con la media más alta:
+
+mediaBuscar = -3000.0
+fechaBuscar = ""
+for fecha, temperatura in temperaturas.items():
+    if float(temperatura["TemperaturaMedia"]) > mediaBuscar:
+        mediaBuscar = float(temperatura["TemperaturaMedia"])
+        fechaBuscar = fecha
+
+print("Día con la media más alta: ", fechaBuscar, "Temperatura media de ese día ", mediaBuscar)
+
+# Calculando la amplitud térmica:
+
+for fecha, temperatura in temperaturas.items():
+    temperatura["AmplitudTermica"] = float(temperatura["TemperaturaMaxima"]) - float(temperatura["TemperaturaMinima"])
+
+print(temperaturas)
+
+```
+
+## 7. Analiza el periodo.
+
+- Media aritmética: es el valor que obtenemos al sumar todas las temperaturas y dividir el resultado entre el número de temperaturas.
+- Mediana: es el valor que queda en el centro cuando ordenamos todas las temperaturas de menor a mayor (si tenemos un número impar de temperaturas, la mediana es el valor central, si tenemos un número par, la mediana es la media de los dos valores centrales)
+- Valor máximo y mínimo: son, respectivamente, el mayor y el menor valor del conjunto.
+- Rango: es la diferencia entre el valor máximo y el valor mínimo.
+- Varianza: es una medida que indica cuánto se alejan, en conjunto, los valores respecto a la media, para calcularla, se determina la diferencia entre cada temperatura y la media, se elevan esas diferencias al cuadrado y se calcula su promedio.
+- Desviación típica: es la raíz cuadrada de la varianza. Nos permite medir la dispersión de los valores.
