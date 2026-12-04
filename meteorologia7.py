@@ -1,4 +1,5 @@
 import requests
+import numpy as np
 url = "https://archive-api.open-meteo.com/v1/archive"
 parametros = {
 "latitude": 37.7796,
@@ -74,20 +75,50 @@ print("Valor mínimo de las temperaturas mínimas : ", valorMinTaMin, "ºC")
 valorMaxTaMin = max(temperaturasMinimasOrdenadas)
 print("Valor máximo de las temperaturas mínimas : ", valorMaxTaMin, "ºC")
 
+valorMinTaMed = min(temperaturasMediasOrdenadas)
+print("Valor mínimo de las temperaturas medias : ", valorMinTaMed, "ºC")
+valorMaxTaMed = max(temperaturasMediasOrdenadas)
+print("Valor máximo de las temperaturas medias : ", valorMaxTaMed, "ºC")
 
+valorMinTaMax = min(temperaturasMaximasOrdenadas)
+print("Valor mínimo de las temperaturas máximas : ", valorMinTaMax, "ºC")
+valorMaxTaMax = max(temperaturasMaximasOrdenadas)
+print("Valor máximo de las temperaturas máximas : ", valorMaxTaMax, "ºC")
 
 '''
 - Rango: es la diferencia entre el valor máximo y el valor mínimo.
 '''
+rangoTaMin = valorMaxTaMin - valorMinTaMin
+print("Rango de las temperaturas mínimas:", rangoTaMin, "ºC")
 
+rangoTaMed = valorMaxTaMed - valorMinTaMed
+print("Rango de las temperaturas medias:", rangoTaMed, "ºC")
 
+rangoTaMax = valorMaxTaMax - valorMinTaMax
+print("Rango de las temperaturas máximas:", rangoTaMax, "ºC")
 '''
 - Varianza: es una medida que indica cuánto se alejan, en conjunto, los valores respecto a la media, para calcularla, 
 se determina la diferencia entre cada temperatura y la media, se elevan esas diferencias al cuadrado y se calcula su promedio.
 '''
 
+varianzaTaMin = np.var(temperaturasMinimasCentigrados)
+print("Varianza de las temperaturas mínimas: ", varianzaTaMin)
+
+varianzaTaMed = np.var(temperaturasMediasCentigrados)
+print("Varianza de las temperaturas medias: ", varianzaTaMed)
+
+varianzaTaMax = np.var(temperaturasMaximasCentigrados)
+print("Varianza de las temperaturas máximas: ", varianzaTaMax)
 
 '''
 - Desviación típica: es la raíz cuadrada de la varianza. Nos permite medir la dispersión de los valores. 
 '''
 
+desTipTaMin = np.std(temperaturasMinimasCentigrados)
+print("Desviación típica de las temperaturas mínimas: ", desTipTaMin)
+
+desTipTaMed = np.std(temperaturasMediasCentigrados)
+print("Desviación típica de las temperaturas medias: ", desTipTaMed)
+
+desTipTaMax = np.std(temperaturasMaximasCentigrados)
+print("Desviación típica de las temperaturas máximas: ", desTipTaMax)

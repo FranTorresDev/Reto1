@@ -529,8 +529,25 @@ print(temperaturas)
 ## 7. Analiza el periodo.
 
 - Media aritmética: es el valor que obtenemos al sumar todas las temperaturas y dividir el resultado entre el número de temperaturas.
+
+
+
 - Mediana: es el valor que queda en el centro cuando ordenamos todas las temperaturas de menor a mayor (si tenemos un número impar de temperaturas, la mediana es el valor central, si tenemos un número par, la mediana es la media de los dos valores centrales)
+
+
+
 - Valor máximo y mínimo: son, respectivamente, el mayor y el menor valor del conjunto.
+
+
+
 - Rango: es la diferencia entre el valor máximo y el valor mínimo.
+
+
+
 - Varianza: es una medida que indica cuánto se alejan, en conjunto, los valores respecto a la media, para calcularla, se determina la diferencia entre cada temperatura y la media, se elevan esas diferencias al cuadrado y se calcula su promedio.
+
+
+
 - Desviación típica: es la raíz cuadrada de la varianza. Nos permite medir la dispersión de los valores.
+
+
