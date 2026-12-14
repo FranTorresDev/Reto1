@@ -529,25 +529,259 @@ print(temperaturas)
 ## 7. Analiza el periodo.
 
 - Media aritmética: es el valor que obtenemos al sumar todas las temperaturas y dividir el resultado entre el número de temperaturas.
+```python
+sumaTemperaturasMinimas = 0.0
+sumaTemperaturasMedias = 0.0
+sumaTemperaturasMaximas = 0.0
 
+for temperatura in temperaturasMinimasCentigrados:
+    sumaTemperaturasMinimas += float(temperatura)
 
+for temperatura in temperaturasMediasCentigrados:
+    sumaTemperaturasMedias += float(temperatura)
+
+for temperatura in temperaturasMaximasCentigrados:
+    sumaTemperaturasMaximas += float(temperatura)
+    
+mediaTemperaturasMinimas = sumaTemperaturasMinimas / len(temperaturasMinimasCentigrados)
+mediaTemperaturasMedias = sumaTemperaturasMedias / len(temperaturasMediasCentigrados)
+mediaTemperaturasMaximas = sumaTemperaturasMaximas / len(temperaturasMaximasCentigrados)
+
+print("La temperatura media de las temperaturas mínimas es: ", mediaTemperaturasMinimas, "ºC")
+print("La temperatura media de las temperaturas medias es: ", mediaTemperaturasMedias, "ºC")
+print("La temperatura media de las temperaturas máximas es: ", mediaTemperaturasMaximas, "ºC")
+```
+```PS
+La temperatura media de las temperaturas mínimas es:  4.670967741935483 ºC
+La temperatura media de las temperaturas medias es:  8.82258064516129 ºC
+La temperatura media de las temperaturas máximas es:  13.341935483870971 ºC
+```
 
 - Mediana: es el valor que queda en el centro cuando ordenamos todas las temperaturas de menor a mayor (si tenemos un número impar de temperaturas, la mediana es el valor central, si tenemos un número par, la mediana es la media de los dos valores centrales)
 
+```python
+temperaturasMinimasOrdenadas = sorted(temperaturasMinimasCentigrados)
+medianaTemperaturasMinimas = temperaturasMinimasOrdenadas[(len(temperaturasMinimasOrdenadas) // 2)]
+print("Mediana de las temperaturas mínimas: ", medianaTemperaturasMinimas, "ºC")
 
+temperaturasMediasOrdenadas = sorted(temperaturasMediasCentigrados)
+medianaTemperaturasMedias = temperaturasMediasOrdenadas[(len(temperaturasMediasOrdenadas) // 2)]
+print("Mediana de las temperaturas medias: ", medianaTemperaturasMedias, "ºC")
+
+temperaturasMaximasOrdenadas = sorted(temperaturasMaximasCentigrados)
+medianaTemperaturasMaximas = temperaturasMaximasOrdenadas[(len(temperaturasMaximasOrdenadas) // 2)]
+print("Mediana de las temperaturas máximas: ", medianaTemperaturasMaximas, "ºC")
+```
+
+```PS
+Mediana de las temperaturas mínimas:  3.7 ºC
+Mediana de las temperaturas medias:  8.1 ºC
+Mediana de las temperaturas máximas:  12.9 ºC
+```
 
 - Valor máximo y mínimo: son, respectivamente, el mayor y el menor valor del conjunto.
+```python
+valorMinTaMin = min(temperaturasMinimasOrdenadas)
+print("Valor mínimo de las temperaturas mínimas : ", valorMinTaMin, "ºC")
+valorMaxTaMin = max(temperaturasMinimasOrdenadas)
+print("Valor máximo de las temperaturas mínimas : ", valorMaxTaMin, "ºC")
 
+valorMinTaMed = min(temperaturasMediasOrdenadas)
+print("Valor mínimo de las temperaturas medias : ", valorMinTaMed, "ºC")
+valorMaxTaMed = max(temperaturasMediasOrdenadas)
+print("Valor máximo de las temperaturas medias : ", valorMaxTaMed, "ºC")
 
+valorMinTaMax = min(temperaturasMaximasOrdenadas)
+print("Valor mínimo de las temperaturas máximas : ", valorMinTaMax, "ºC")
+valorMaxTaMax = max(temperaturasMaximasOrdenadas)
+print("Valor máximo de las temperaturas máximas : ", valorMaxTaMax, "ºC")
+```
+```PS
+Valor mínimo de las temperaturas mínimas :  -1.1 ºC
+Valor máximo de las temperaturas mínimas :  10.3 ºC
+Valor mínimo de las temperaturas medias :  4.3 ºC
+Valor máximo de las temperaturas medias :  14.8 ºC
+Valor mínimo de las temperaturas máximas :  9.1 ºC
+Valor máximo de las temperaturas máximas :  18.6 ºC
+```
 
 - Rango: es la diferencia entre el valor máximo y el valor mínimo.
+```python
+rangoTaMin = valorMaxTaMin - valorMinTaMin
+print("Rango de las temperaturas mínimas:", rangoTaMin, "ºC")
 
+rangoTaMed = valorMaxTaMed - valorMinTaMed
+print("Rango de las temperaturas medias:", rangoTaMed, "ºC")
 
+rangoTaMax = valorMaxTaMax - valorMinTaMax
+print("Rango de las temperaturas máximas:", rangoTaMax, "ºC")
+```
+
+```PS
+Rango de las temperaturas mínimas: 11.4 ºC
+Rango de las temperaturas medias: 10.5 ºC
+Rango de las temperaturas máximas: 9.500000000000002 ºC
+```
 
 - Varianza: es una medida que indica cuánto se alejan, en conjunto, los valores respecto a la media, para calcularla, se determina la diferencia entre cada temperatura y la media, se elevan esas diferencias al cuadrado y se calcula su promedio.
 
+```python
+import numpy as np
 
+varianzaTaMin = np.var(temperaturasMinimasCentigrados)
+print("Varianza de las temperaturas mínimas: ", varianzaTaMin)
+
+varianzaTaMed = np.var(temperaturasMediasCentigrados)
+print("Varianza de las temperaturas medias: ", varianzaTaMed)
+
+varianzaTaMax = np.var(temperaturasMaximasCentigrados)
+print("Varianza de las temperaturas máximas: ", varianzaTaMax)
+```
+```PS
+Varianza de las temperaturas mínimas:  10.05431841831426
+Varianza de las temperaturas medias:  7.760457856399586
+Varianza de las temperaturas máximas:  6.368241415192508
+```
 
 - Desviación típica: es la raíz cuadrada de la varianza. Nos permite medir la dispersión de los valores.
 
+```python
+desTipTaMin = np.std(temperaturasMinimasCentigrados)
+print("Desviación típica de las temperaturas mínimas: ", desTipTaMin)
 
+desTipTaMed = np.std(temperaturasMediasCentigrados)
+print("Desviación típica de las temperaturas medias: ", desTipTaMed)
+
+desTipTaMax = np.std(temperaturasMaximasCentigrados)
+print("Desviación típica de las temperaturas máximas: ", desTipTaMax)
+```
+
+```PS
+Desviación típica de las temperaturas mínimas:  3.170854524937128
+Desviación típica de las temperaturas medias:  2.785759834659044
+Desviación típica de las temperaturas máximas:  2.5235374804413957
+```
+
+## 8. Estudia la evolución temporal.
+1. Muestra las temperaturas medias junto con sus fechas.
+
+```python
+dicTaMedFecha = {}
+
+for fecha, temperaturaMinima, temperaturaMedia, temperaturaMaxima in zip(fechas, temperaturasMinimasCentigrados, temperaturasMediasCentigrados, temperaturasMaximasCentigrados):
+    dicTaMedFecha[fecha]= temperaturaMedia
+    
+print("Fecha y temperatura media: ", dicTaMedFecha)
+```
+
+```PS
+Fecha y temperatura media:  {'2025-01-01': 7.1, '2025-01-02': 7.3, '2025-01-03': 7.4, '2025-01-04': 8.1, '2025-01-05': 9.5, '2025-01-06': 10.2, '2025-01-07': 7.1, '2025-01-08': 8.3, '2025-01-09': 12.3, '2025-01-10': 10.3, '2025-01-11': 12.0, '2025-01-12': 10.6, '2025-01-13': 6.0, '2025-01-14': 4.3, '2025-01-15': 5.2, '2025-01-16': 5.2, '2025-01-17': 5.1, '2025-01-18': 6.0, '2025-01-19': 6.3, '2025-01-20': 7.5, '2025-01-21': 12.8, '2025-01-22': 14.4, '2025-01-23': 12.6, '2025-01-24': 10.4, '2025-01-25': 10.2, '2025-01-26': 11.3, '2025-01-27': 14.8, '2025-01-28': 9.1, '2025-01-29': 8.1, '2025-01-30': 7.4, '2025-01-31': 6.6}
+```
+
+2. Filtra la primera semana y la segunda quincena.
+
+```python
+primeraSemana={}
+segundaQuincena={}
+
+for fecha, temperaturaMedia in dicTaMedFecha.items():
+    dia = int(fecha[-2:])
+    
+    if dia >=1 and dia <=7:
+        primeraSemana[fecha] = temperaturaMedia
+    
+    if dia >=16 and dia <=31:
+        segundaQuincena[fecha] = temperaturaMedia
+
+print("Primera semana: ", primeraSemana)
+print("Segunda quincena: ", segundaQuincena)
+```
+
+```PS
+Primera semana:  {'2025-01-01': 7.1, '2025-01-02': 7.3, '2025-01-03': 7.4, '2025-01-04': 8.1, '2025-01-05': 9.5, '2025-01-06': 10.2, '2025-01-07': 7.1}
+Segunda quincena:  {'2025-01-16': 5.2, '2025-01-17': 5.1, '2025-01-18': 6.0, '2025-01-19': 6.3, '2025-01-20': 7.5, '2025-01-21': 12.8, '2025-01-22': 14.4, '2025-01-23': 12.6, '2025-01-24': 10.4, '2025-01-25': 10.2, '2025-01-26': 11.3, '2025-01-27': 14.8, '2025-01-28': 9.1, '2025-01-29': 8.1, '2025-01-30': 7.4, '2025-01-31': 6.6}
+```
+
+3. Calcula las variaciones entre días consecutivos e identifica el mayor aumento y descenso.
+
+```python
+variacionDia = 0.0
+
+variaciones = {}
+
+mayorAumento = -300.0
+mayorDescenso = 300.0
+
+for i in range(1, numeroDeDias):
+    fecha = fechas[i]
+    fechaAnterior = fechas[i-1]
+    variacionDia = round(dicTaMedFecha[fecha] - dicTaMedFecha[fechaAnterior],2)
+    variaciones[i] = variacionDia
+    
+    if variacionDia > mayorAumento:
+        mayorAumento = variacionDia
+        
+    if variacionDia < mayorDescenso:
+        mayorDescenso = variacionDia
+
+print("Variaciones de las temperaturas", variaciones)
+
+print("Mayor aumento de temperaturas: ", mayorAumento)
+print("Mayor descenso de temperaturas: ", mayorDescenso)
+```
+
+```PS
+Variaciones de las temperaturas {1: 0.2, 2: 0.1, 3: 0.7, 4: 1.4, 5: 0.7, 6: -3.1, 7: 1.2, 8: 4.0, 9: -2.0, 10: 1.7, 11: -1.4, 12: -4.6, 13: -1.7, 14: 0.9, 15: 0.0, 16: -0.1, 17: 0.9, 18: 0.3, 19: 1.2, 20: 5.3, 21: 1.6, 22: -1.8, 23: -2.2, 24: -0.2, 25: 1.1, 26: 3.5, 27: -5.7, 28: -1.0, 29: -0.7, 30: -0.8}
+Mayor aumento de temperaturas:  5.3
+Mayor descenso de temperaturas:  -5.7
+```
+
+4. Calcula una media móvil de tres días y compárala con los valores originales.
+
+```python
+
+mediaMovil = {}
+for i in range(2, numeroDeDias):
+    fecha = fechas[i]
+    suma = dicTaMedFecha[fechas[i-2]] + dicTaMedFecha[fechas[i-1]] + dicTaMedFecha[fecha]
+    mediaMovil[i] = round(suma / 3, 2)
+
+print("Media móvil: ", mediaMovil)
+
+```
+
+
+```PS
+Media móvil:  {2: 7.27, 3: 7.6, 4: 8.33, 5: 9.27, 6: 8.93, 7: 8.53, 8: 9.23, 9: 10.3, 10: 11.53, 11: 10.97, 12: 9.53, 13: 6.97, 14: 5.17, 15: 4.9, 16: 5.17, 17: 5.43, 18: 5.8, 19: 6.6, 20: 8.87, 21: 11.57, 22: 13.27, 23: 12.47, 24: 11.07, 25: 10.63, 26: 12.1, 27: 11.73, 28: 10.67, 29: 8.2, 30: 7.37}
+```
+
+5. Divide el periodo en semanas y calcula la media de cada una.
+
+```python
+semanas = {}
+
+mediasSemanales = {}
+
+for i in range(numeroDeDias):
+    numeroSemana = i // 7 + 1
+    
+    if numeroSemana not in semanas:
+        semanas[numeroSemana] = []
+    
+    semanas[numeroSemana].append(dicTaMedFecha[fechas[i]])
+    
+for numeroSemana in semanas:
+    temperaturas = semanas[numeroSemana]
+    suma = 0
+    
+    for temperatura in temperaturas:
+        suma += temperatura
+    
+    mediasSemanales[numeroSemana] = round(suma / len(temperaturas), 2)
+    
+print("Medias semanales: ", mediasSemanales)
+```
+
+```PS
+Medias semanales:  {1: 8.1, 2: 9.11, 3: 6.87, 4: 11.83, 5: 7.37}
+```
